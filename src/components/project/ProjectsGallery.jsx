@@ -1,16 +1,17 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, X } from 'lucide-react';
+import saugaatGif from '@/assets/video/project-gallery-video/SaugaatRegency.gif';
 
 const projects = [
   { 
-    id: 'skiper', 
-    title: 'Skiper OSS 001', 
-    subtitle: 'Billion Dollar Saas', 
+    id: 'saugaat', 
+    title: 'Hotel Saugaat Regency', 
+    subtitle: 'A modern booking and hospitality platform built with Next.js and a headless Sanity CMS.', 
     category: 'freelance',
-    desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae obcaecati id natus dignissimos totam at incidunt ipsam odio consequatur ducimus!\n\nplaceat assumenda. Saepe repellendus delectus minima ullam facilis laboriosam facere harum quas laudantium voluptate corrupti reiciendis ipsa, odio repudiandae ab accusantium dicta rerum rem?\n\nWant to create something cool together? Let\'s do it!', 
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop',
-    liveUrl: '#',
+    desc: 'Developed a premium, high-performance website and content management platform for a boutique hotel on the Ambala-Chandigarh highway. Built using Next.js (App Router) and structured with a headless Sanity CMS backend, the platform enables the hotel staff to easily manage room inventories, event spaces, and photo galleries in real-time.  \n\n Key achievements included optimizing mobile performance from a sluggish layout to a 90+ Lighthouse score by replacing heavy JavaScript animation libraries with pure CSS keyframes, engineering responsive image delivery strategies, and tuning caching policy headers for instant repeat page loads.', 
+    image: saugaatGif,
+    liveUrl: 'https://www.hotelsaugaatregency.in',
     sourceUrl: '#'
   },
   { 

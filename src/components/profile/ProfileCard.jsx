@@ -7,7 +7,7 @@ import Highlighter from '@/components/ui/highlighter';
 import rickGif from '@/assets/Rick_Astley.gif';
 
 const SPIN_MS = 650; // keep spin and ink in sync
-const GIF_DURATION_MS = 2400; // duration to show GIF overlay (ms) — adjust to match your asset
+const GIF_DURATION_MS = 1200; // duration to show GIF overlay (ms) — adjust to match your asset
 
 const ProfileCard = () => {
   const [spinning, setSpinning] = useState(false);
@@ -131,13 +131,13 @@ const ProfileCard = () => {
 
       <div className="flex items-start gap-4">
         {/* Squircle avatar */}
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-[28%] overflow-hidden bg-black/5 dark:bg-white/10">
+        <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-[28%] overflow-hidden bg-black/5 dark:bg-white/10">
           <img src={avatar} alt="Profile picture" className="w-full h-full object-cover" />
         </div>
 
-        <div className="flex-1">
-          <h2 className="font-semibold text-base sm:text-lg">Rudra Pratap Singh</h2>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">@rudra00codes</p>
+        <div className="flex-1 min-w-0">
+          <h2 className="font-semibold text-base sm:text-lg leading-tight">Rudra Pratap Singh</h2>
+          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 truncate">@rudra00codes</p>
         </div>
 
         {/* Yin Yang icon (click to spin + ink pull) */}
@@ -186,7 +186,7 @@ const ProfileCard = () => {
       </div>
 
       {/* Footer */}
-      <div className="flex items-end justify-between text-xs sm:text-sm text-neutral-500 font-medium pt-2">
+      <div className="flex flex-wrap items-end justify-between gap-3 text-xs sm:text-sm text-neutral-500 font-medium pt-2">
         <p className="leading-relaxed opacity-60">"Still centering a div!"<br /> (┬┬﹏┬┬) </p>
         <div className="flex items-center gap-2.5 bg-black/5 dark:bg-white/5 px-3 py-1.5 rounded-full border border-black/5 dark:border-white/5">
           <span className="relative flex h-2.5 w-2.5">

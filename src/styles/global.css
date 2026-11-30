@@ -258,6 +258,23 @@ html:not(.dark) body {
 	background-color: #ffffff;
 }
 
+/* White theme video background styling */
+.white-theme-bg-video {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	object-fit: cover;
+	z-index: -2;
+	pointer-events: none;
+	opacity: 1;
+	transition: opacity 800ms var(--expo-out);
+}
+
+.dark .white-theme-bg-video {
+	opacity: 0;
+}
+
 
 
 

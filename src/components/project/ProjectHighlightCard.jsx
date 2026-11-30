@@ -15,15 +15,15 @@ const GearIcon = ({ className = '' }) => (
   </svg>
 );
 
-const ProjectHighlightCard = ({ onClick }) => (
+const ProjectHighlightCard = ({ onClick, isOverlay = false }) => (
   // Using 'rounded-3xl' to match the global panel style, but with overflow-hidden for the inner gradient
   <Panel 
     as={motion.div}
-    className="panel-double relative overflow-hidden text-black font-black h-64 sm:h-80 w-full max-w-sm p-5 sm:p-6 cursor-pointer flex flex-col justify-between items-start"
-    whileHover={{ scale: 1.02 }}
-    whileTap={{ scale: 0.98 }}
-    onClick={onClick}
-    layoutId="project-highlight-card"
+    className="panel-double relative overflow-hidden text-black font-black h-64 sm:h-80 w-full p-5 sm:p-6 cursor-pointer flex flex-col justify-between items-start"
+    whileHover={isOverlay ? undefined : { scale: 1.02 }}
+    whileTap={isOverlay ? undefined : { scale: 0.98 }}
+    onClick={isOverlay ? undefined : onClick}
+    layoutId={isOverlay ? undefined : 'project-highlight-card'}
   >
     {/* Purple gradient background - lighter, more pastel to match reference */}
     <div className="absolute inset-0 -z-30" style={{

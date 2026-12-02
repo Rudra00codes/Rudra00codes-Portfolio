@@ -57,3 +57,24 @@ export const PROJECTS_QUERY = `*[_type == "project"] | order(order asc, _created
   liveUrl,
   sourceUrl
 }`;
+
+/**
+ * Validates optional hex color strings (#RGB or #RRGGBB) before using in styles.
+ */
+export function sanitizeHexColor(color) {
+  if (!color || typeof color !== 'string') return null;
+  const trimmed = color.trim();
+  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(trimmed) ? trimmed : null;
+}
+
+export const TECH_STACK_QUERY = `*[_type == "techStackCategory"] | order(order asc, _createdAt asc) {
+  _id,
+  title,
+  items[] {
+    _key,
+    name,
+    brandColor,
+    "iconUrl": icon.asset->url,
+    "iconExtension": icon.asset->extension
+  }
+}`;

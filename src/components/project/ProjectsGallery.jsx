@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, X } from 'lucide-react';
 import { sanityClient, PROJECTS_QUERY, urlFor, sanitizeExternalUrl } from '@/lib/sanity';
+import PixelTrail from '@/components/ui/pixel-trail';
+import { useIsDark } from '@/hooks/useIsDark.js';
 
 function resolveProjectImage(image) {
   if (!image) return '';
@@ -63,6 +65,7 @@ function hasProjectMedia(project) {
 }
 
 export const ProjectsGallery = ({ isOpen, onClose }) => {
+  const isDark = useIsDark();
   const [projects, setProjects] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -125,6 +128,15 @@ export const ProjectsGallery = ({ isOpen, onClose }) => {
           transition={{ duration: 0.4 }}
           className="fixed inset-0 z-[100] bg-neutral-50 dark:bg-[#111111] text-neutral-900 dark:text-white overflow-y-auto overflow-x-hidden"
         >
+          {/* Background pixelated cursor trail (sits below all gallery content) */}
+          <PixelTrail
+            pixelSize={36}
+            pixelColor={isDark ? 'rgba(192, 132, 252, 0.22)' : 'rgba(168, 85, 247, 0.18)'}
+            fadeDuration={550}
+            className="z-0"
+            pixelClassName="rounded-[4px]"
+          />
+
           <button
             onClick={() => (selectedProject ? setSelectedProject(null) : onClose())}
             aria-label={selectedProject ? 'Back to project list' : 'Close projects gallery'}
@@ -133,7 +145,7 @@ export const ProjectsGallery = ({ isOpen, onClose }) => {
             <X size={40} />
           </button>
 
-          <div className="w-full max-w-6xl mx-auto px-6 py-20 min-h-screen flex flex-col justify-center">
+          <div className="relative z-10 pointer-events-none w-full max-w-6xl mx-auto px-6 py-20 min-h-screen flex flex-col justify-center">
             {/* LOADING STATE */}
             {isLoading && (
               <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -146,7 +158,7 @@ export const ProjectsGallery = ({ isOpen, onClose }) => {
 
             {/* ERROR STATE */}
             {!isLoading && error && (
-              <div className="flex flex-col items-center justify-center py-24 text-center max-w-md mx-auto">
+              <div className="pointer-events-auto flex flex-col items-center justify-center py-24 text-center max-w-md mx-auto">
                 <p className="text-lg font-bold text-red-600 dark:text-red-400 mb-2">
                   Unable to load projects
                 </p>
@@ -172,7 +184,7 @@ export const ProjectsGallery = ({ isOpen, onClose }) => {
                 className="flex flex-col lg:flex-row items-center justify-between w-full gap-12 lg:gap-24"
               >
                 {/* Left side: Media Preview */}
-                <div className="w-full lg:w-1/2 flex justify-center lg:justify-start">
+                <div className="pointer-events-auto w-full lg:w-1/2 flex justify-center lg:justify-start">
                   {hasProjectMedia(hoveredProject) ? (
                     <motion.div
                       layoutId={`project-image-${hoveredProject.id}`}
@@ -200,7 +212,7 @@ export const ProjectsGallery = ({ isOpen, onClose }) => {
                   </p>
 
                   {/* Category Filter Tabs */}
-                  <div className="flex gap-1 mb-8 bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/10 dark:border-white/10 w-fit">
+                  <div className="pointer-events-auto flex gap-1 mb-8 bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/10 dark:border-white/10 w-fit">
                     {[
                       { id: 'all', label: 'All' },
                       { id: 'freelance', label: 'Freelance' },
@@ -227,7 +239,7 @@ export const ProjectsGallery = ({ isOpen, onClose }) => {
                     ))}
                   </div>
 
-                  <div className="flex flex-col gap-1 items-start lg:items-end w-full">
+                  <div className="pointer-events-auto flex flex-col gap-1 items-start lg:items-end w-full">
                     {filteredProjects.length === 0 ? (
                       <p className="text-neutral-500 dark:text-white/50 font-medium py-4">
                         No projects published in this category yet.
@@ -272,7 +284,7 @@ export const ProjectsGallery = ({ isOpen, onClose }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="flex flex-col items-center justify-center w-full max-w-4xl mx-auto space-y-12 py-12"
+                className="pointer-events-auto flex flex-col items-center justify-center w-full max-w-4xl mx-auto space-y-12 py-12"
               >
                 <motion.h2
                   layoutId={`project-title-${selectedProject.id}`}

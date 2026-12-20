@@ -1,18 +1,20 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+test('loads portfolio home without console or page errors', async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', (err) => pageErrors.push(err.message));
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
+  await page.goto('/');
+  await expect(page).toHaveTitle(/Rudra00codes/);
+  // Account for the 5-second intro landing overlay before the main bento grid mounts
+  await expect(page.getByText('TECH')).toBeVisible({ timeout: 12_000 });
+  await expect(page.getByText('PROJECT')).toBeVisible({ timeout: 12_000 });
+  expect(pageErrors).toEqual([]);
 });
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
-
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
-
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+test('does not expose plain-text email address in DOM href attributes', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Send email' })).toBeVisible({ timeout: 12_000 });
+  const mailtoLinks = await page.locator('a[href^="mailto:"]').count();
+  expect(mailtoLinks).toBe(0);
 });

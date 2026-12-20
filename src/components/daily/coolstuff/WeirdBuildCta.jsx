@@ -1,34 +1,43 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, Copy, Mail, X } from 'lucide-react';
+import { openObfuscatedMailto } from '@/lib/contact.js';
 
-const RECIPIENT_EMAIL = 'rudra17122005@gmail.com';
+const MAX_SENDER_LEN = 80;
+const MAX_IDEA_LEN = 1200;
 
 /**
  * Full-width green CTA banner with an expandable inline weird build composer.
+ * Opens the user's email client via an obfuscated mailto handler (no backend or exposed email).
  */
 const WeirdBuildCta = () => {
   const [expanded, setExpanded] = useState(false);
   const [sender, setSender] = useState('');
   const [idea, setIdea] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const trimmedIdea = idea.trim();
+  const trimmedIdea = idea.trim().slice(0, MAX_IDEA_LEN);
+  const trimmedSender = sender.trim().slice(0, MAX_SENDER_LEN);
 
-  const buildMailtoHref = () => {
-    const subject = encodeURIComponent('Weird Build Request — cooL stuFF!!');
+  const handleSendEmail = () => {
+    // Ignore automated bot fills targeting the hidden honeypot input
+    if (honeypot) return;
     const bodyLines = [
       trimmedIdea || '(Write your weird build pitch here!)',
       '',
-      sender.trim() ? `From: ${sender.trim()}` : 'Sent from Rudra00codes Portfolio',
+      trimmedSender ? `From: ${trimmedSender}` : 'Sent from Rudra00codes Portfolio',
     ];
-    return `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+    openObfuscatedMailto({
+      subject: 'Weird Build Request — cooL stuFF!!',
+      body: bodyLines.join('\n'),
+    });
   };
 
   const handleCopy = async () => {
     if (!trimmedIdea) return;
-    const text = sender.trim()
-      ? `Weird build request from ${sender.trim()}:\n${trimmedIdea}`
+    const text = trimmedSender
+      ? `Weird build request from ${trimmedSender}:\n${trimmedIdea}`
       : `Weird build request:\n${trimmedIdea}`;
     try {
       await navigator.clipboard.writeText(text);
@@ -71,8 +80,21 @@ const WeirdBuildCta = () => {
             className="overflow-hidden"
           >
             <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-2 border-t border-black/10 space-y-3">
+              {/* Hidden honeypot field to deter simple automated form bots */}
               <input
                 type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="sr-only"
+              />
+
+              <input
+                type="text"
+                maxLength={MAX_SENDER_LEN}
                 value={sender}
                 onChange={(e) => setSender(e.target.value)}
                 placeholder="Your name or @handle (optional)"
@@ -82,6 +104,7 @@ const WeirdBuildCta = () => {
 
               <textarea
                 rows={3}
+                maxLength={MAX_IDEA_LEN}
                 value={idea}
                 onChange={(e) => setIdea(e.target.value)}
                 placeholder="Pitch a weird UI toy, WebGL shader, CLI oddity, or micro-build you want to see..."
@@ -91,7 +114,7 @@ const WeirdBuildCta = () => {
 
               <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
                 <span className="text-[11px] font-mono text-neutral-800/80">
-                  Routes to {RECIPIENT_EMAIL}
+                  Opens your default email client
                 </span>
 
                 <div className="flex items-center gap-2">
@@ -105,13 +128,14 @@ const WeirdBuildCta = () => {
                     {copied ? 'Copied!' : 'Copy Pitch'}
                   </button>
 
-                  <a
-                    href={buildMailtoHref()}
+                  <button
+                    type="button"
+                    onClick={handleSendEmail}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-neutral-950 text-white hover:bg-neutral-800 transition-colors"
                   >
                     <Mail size={14} />
                     Send via Email
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>

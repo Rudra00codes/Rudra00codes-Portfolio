@@ -36,7 +36,7 @@ function BrandPicture({ dark, light, alt, className = '' }) {
   );
 }
 
-function Tile({ children, href, ariaLabel, tooltip, unstyled = false, className = '' }) {
+function Tile({ children, href, onClick, ariaLabel, tooltip, unstyled = false, className = '' }) {
   if (unstyled) {
     return (
       <div className={`relative p-0 flex items-center justify-center ${className || TILE_SIZE}`}>
@@ -62,6 +62,13 @@ function Tile({ children, href, ariaLabel, tooltip, unstyled = false, className 
           aria-label={ariaLabel}
           className={`absolute inset-0 ${OUTER_RADIUS} focus:outline-none focus-visible:ring-2 focus-visible:ring-black/25 dark:focus-visible:ring-white/25 active:scale-[0.985] transition-transform`}
         />
+      ) : onClick ? (
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={ariaLabel}
+          className={`absolute inset-0 ${OUTER_RADIUS} cursor-pointer bg-transparent border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/25 dark:focus-visible:ring-white/25 active:scale-[0.985] transition-transform`}
+        />
       ) : null}
     </Panel>
   );
@@ -79,11 +86,13 @@ function TitleTile() {
   );
 }
 
+import { openObfuscatedMailto } from '@/lib/contact.js';
+
 export default function LinksPanel() {
   const items = {
     github: { id: 'github', href: 'https://github.com/Rudra00codes', dark: ghDark, light: ghLight, alt: 'GitHub' },
     x: { id: 'x', href: 'https://x.com/Rudra00codes', dark: xDark, light: xLight, alt: 'X' },
-    gmail: { id: 'gmail', href: 'mailto:rudra17122005@gmail.com', dark: gmail, light: gmail, alt: 'Gmail' },
+    gmail: { id: 'gmail', onClick: () => openObfuscatedMailto(), dark: gmail, light: gmail, alt: 'Send email' },
     discord: { id: 'discord', href: 'https://discord.com/', dark: discordDark, light: discordLight, alt: 'Discord' },
     linkedin: { id: 'linkedin', href: 'https://www.linkedin.com/in/rudra-pratap-singh1712/', dark: liDark, light: liLight, alt: 'LinkedIn' },
   };
@@ -110,8 +119,8 @@ export default function LinksPanel() {
       {/* Row 2: 3 tiles */}
       <ul className="flex w-max justify-start gap-0.5 items-center">
         <li key={items.gmail.id}>
-          <Tile href={items.gmail.href} ariaLabel={items.gmail.alt} tooltip="Email">
-            <BrandPicture dark={items.gmail.dark} light={items.gmail.light} alt={items.gmail.alt} />
+          <Tile onClick={items.gmail.onClick} ariaLabel={items.gmail.alt} tooltip="Email">
+            <BrandPicture dark={items.gmail.dark} light={items.gmail.light} alt="Email" />
           </Tile>
         </li>
         <li key={items.discord.id}>

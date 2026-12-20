@@ -35,6 +35,7 @@ const HolopinCard = () => {
             alt="An image of @rudra00codes's Holopin badges"
             loading="lazy"
             decoding="async"
+            referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className="w-full h-auto max-h-28 object-contain transition-transform duration-300 group-hover/holo:scale-[1.02]"
           />

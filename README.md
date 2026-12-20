@@ -19,14 +19,16 @@ Minimal, fast, and dark-themed personal portfolio built with React, Vite, and Ta
 
 ## Getting Started
 
-Prerequisites: Node.js 18+
+Prerequisites: Node.js 20 LTS or 22 LTS (`>=20.0.0`)
 
 Development
 
 ```powershell
-npm install
+npm ci
 npm run dev
 ```
+
+*(For LAN or tunnel testing, use `npm run dev:host` with `VITE_ALLOW_TUNNEL=true`.)*
 
 Production build
 

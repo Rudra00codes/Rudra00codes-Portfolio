@@ -1,9 +1,12 @@
 import { createClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
 
-const projectId = import.meta.env.VITE_SANITY_PROJECT_ID || 't0f425f1';
-const dataset = import.meta.env.VITE_SANITY_DATASET || 'production';
+const RAW_PROJECT_ID = import.meta.env.VITE_SANITY_PROJECT_ID || 't0f425f1';
+const RAW_DATASET = import.meta.env.VITE_SANITY_DATASET || 'production';
 const apiVersion = import.meta.env.VITE_SANITY_API_VERSION || '2025-01-01';
+
+const projectId = /^[a-z0-9-]+$/.test(RAW_PROJECT_ID) ? RAW_PROJECT_ID : 't0f425f1';
+const dataset = /^[a-z0-9_-]+$/.test(RAW_DATASET) ? RAW_DATASET : 'production';
 
 /**
  * Read-only public Sanity client for the browser.
@@ -24,13 +27,29 @@ export function urlFor(source) {
 }
 
 /**
- * Validates external URLs so only http/https links can be rendered in anchors/media.
+ * Validates external URLs so only http/https links can be rendered in anchors.
  */
 export function sanitizeExternalUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
   try {
     const parsed = new URL(rawUrl.trim());
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Strictly validates Sanity CDN media URLs (HTTPS + cdn.sanity.io only).
+ */
+export function sanitizeSanityAssetUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol === 'https:' && parsed.hostname === 'cdn.sanity.io') {
       return parsed.toString();
     }
     return null;

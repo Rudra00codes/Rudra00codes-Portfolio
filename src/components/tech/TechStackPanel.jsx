@@ -4,7 +4,7 @@ import Panel from '../layout/Panel.jsx';
 import {
   sanityClient,
   TECH_STACK_QUERY,
-  sanitizeExternalUrl,
+  sanitizeSanityAssetUrl,
   sanitizeHexColor,
 } from '@/lib/sanity';
 
@@ -47,7 +47,7 @@ function mapSanityTechGroups(docs) {
         .map((item) => ({
           id: item._key || item.name,
           name: item.name,
-          iconUrl: sanitizeExternalUrl(item.iconUrl),
+          iconUrl: sanitizeSanityAssetUrl(item.iconUrl),
           brandColor: sanitizeHexColor(item.brandColor),
         })),
     }))

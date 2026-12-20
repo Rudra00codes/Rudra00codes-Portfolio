@@ -29,7 +29,8 @@ export default defineConfig({
   server: {
     port: 3000,
     open: true,
-    allowedHosts: true,
+    // Enable only when explicitly tunneling for local testing: VITE_ALLOW_TUNNEL=true
+    ...(process.env.VITE_ALLOW_TUNNEL === 'true' ? { allowedHosts: true } : {}),
   },
   resolve: {
     alias: {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import ErrorBoundary from './components/ui/ErrorBoundary.jsx';
 
 // Apply initial theme class before React mounts to avoid FOUC and ensure Tailwind 'dark' styles work.
 try {
@@ -14,4 +15,8 @@ try {
 	// ignore localStorage errors
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(
+	<ErrorBoundary>
+		<App />
+	</ErrorBoundary>
+);

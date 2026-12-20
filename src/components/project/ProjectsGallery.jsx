@@ -1,20 +1,26 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, X } from 'lucide-react';
-import { sanityClient, PROJECTS_QUERY, urlFor, sanitizeExternalUrl } from '@/lib/sanity';
+import {
+  sanityClient,
+  PROJECTS_QUERY,
+  urlFor,
+  sanitizeExternalUrl,
+  sanitizeSanityAssetUrl,
+} from '@/lib/sanity';
 import PixelTrail from '@/components/ui/pixel-trail';
 import { useIsDark } from '@/hooks/useIsDark.js';
 
 function resolveProjectImage(image) {
   if (!image) return '';
   if (image.extension === 'gif' && image.url) {
-    return sanitizeExternalUrl(image.url) || '';
+    return sanitizeSanityAssetUrl(image.url) || '';
   }
   return urlFor(image).width(1200).auto('format').url();
 }
 
 function mapSanityProject(doc) {
-  const videoUrl = sanitizeExternalUrl(doc.videoUrl);
+  const videoUrl = sanitizeSanityAssetUrl(doc.videoUrl);
   const mediaType = doc.mediaType === 'video' && videoUrl ? 'video' : 'image';
 
   return {

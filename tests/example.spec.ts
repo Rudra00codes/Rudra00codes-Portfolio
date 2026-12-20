@@ -5,7 +5,7 @@ test('loads portfolio home without console or page errors', async ({ page }) => 
   page.on('pageerror', (err) => pageErrors.push(err.message));
 
   await page.goto('/');
-  await expect(page).toHaveTitle(/Rudra00codes/);
+  await expect(page).toHaveTitle(/Rudra Pratap Singh/);
   // Account for the 5-second intro landing overlay before the main bento grid mounts
   await expect(page.getByText('TECH')).toBeVisible({ timeout: 12_000 });
   await expect(page.getByText('PROJECT')).toBeVisible({ timeout: 12_000 });

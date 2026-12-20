@@ -25,7 +25,6 @@ const CoolStuffWidget = ({ onClick, isOverlay = false, isPaused = false }) => {
       as={motion.div}
       role={isOverlay ? undefined : 'button'}
       tabIndex={isOverlay ? undefined : 0}
-      aria-label={isOverlay ? undefined : 'Enter Cool Stuff'}
       whileHover={isOverlay ? undefined : { scale: 1.02 }}
       whileTap={isOverlay ? undefined : { scale: 0.98 }}
       onClick={isOverlay ? undefined : onClick}

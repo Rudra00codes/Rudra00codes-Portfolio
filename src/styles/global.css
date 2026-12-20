@@ -61,6 +61,12 @@ body { font-family: 'Space Grotesk', system-ui, Arial, sans-serif; }
 /* Respect reduced-motion users */
 @media (prefers-reduced-motion: reduce) {
 	:root { --expo-in: var(--expo-in-fallback); --expo-out: var(--expo-out-fallback); }
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }
 
 /* Example usage for View Transitions and animations */

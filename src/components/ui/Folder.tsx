@@ -105,10 +105,8 @@ const Folder: React.FC<FolderProps> = ({ color = '#dbbb55', size = 1, items = []
         onMouseLeave={handleMouseLeave}
         onFocus={handleMouseEnter}
         onBlur={handleMouseLeave}
-        tabIndex={0}
-        role="button"
-        aria-expanded={open}
-        aria-label={open ? 'Close folder' : 'Open folder'}
+        role="group"
+        aria-label="Resume folder"
       >
         <div
           className="relative w-[100px] h-[80px] rounded-tl-0 rounded-tr-[10px] rounded-br-[10px] rounded-bl-[10px]"

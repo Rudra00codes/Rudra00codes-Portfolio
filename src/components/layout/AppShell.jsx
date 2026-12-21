@@ -1,25 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import whiteThemeBg from '@/assets/video/white-theme-bg.webm';
+import darkThemeBg from '@/assets/video/darkmodeBG.mp4';
+import { useIsDark } from '@/hooks/useIsDark.js';
 
 const AppShell = ({ children }) => {
-  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const isDark = useIsDark();
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false
   );
+  const [saveData] = useState(() =>
+    typeof navigator !== 'undefined' && navigator.connection
+      ? Boolean(navigator.connection.saveData)
+      : false
+  );
   const videoRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class']
-    });
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;
@@ -29,33 +25,48 @@ const AppShell = ({ children }) => {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const shouldPlayBgVideo = !isDark && !reducedMotion;
+  const shouldRenderVideo = !reducedMotion && !saveData;
+  const activeVideoSrc = isDark ? darkThemeBg : whiteThemeBg;
 
   useEffect(() => {
-    if (!videoRef.current) return;
-    if (shouldPlayBgVideo) {
-      videoRef.current.play().catch((err) => {
-        console.warn("Failed to autoplay video background:", err);
-      });
-    } else {
-      videoRef.current.pause();
-    }
-  }, [shouldPlayBgVideo]);
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    const syncPlayback = () => {
+      if (!shouldRenderVideo || document.hidden) {
+        video.pause();
+      } else {
+        video.play().catch((err) => {
+          console.warn('Failed to autoplay video background:', err);
+        });
+      }
+    };
+
+    syncPlayback();
+    document.addEventListener('visibilitychange', syncPlayback);
+    return () => {
+      document.removeEventListener('visibilitychange', syncPlayback);
+      video.pause();
+    };
+  }, [shouldRenderVideo, activeVideoSrc]);
 
   return (
-    <div className="relative min-h-screen w-full bg-transparent text-black dark:bg-black dark:text-white overflow-x-clip">
-      {/* Video Background for light theme (skipped in dark mode and reduced-motion) */}
-      {shouldPlayBgVideo && (
+    <div className="relative min-h-screen w-full bg-transparent text-black dark:text-white overflow-x-clip">
+      {/* Theme-matched video background (only active theme's asset is mounted; skipped on reduced-motion or Save-Data) */}
+      {shouldRenderVideo && (
         <video
+          key={isDark ? 'dark-bg' : 'light-bg'}
           ref={videoRef}
-          src={whiteThemeBg}
+          src={activeVideoSrc}
           autoPlay
           loop
           muted
           playsInline
-          preload="none"
+          preload="metadata"
+          disablePictureInPicture
+          disableRemotePlayback
           aria-hidden="true"
-          className="white-theme-bg-video"
+          className={`theme-bg-video ${isDark ? 'theme-bg-video--dark' : 'theme-bg-video--light'}`}
         />
       )}
 
@@ -64,7 +75,6 @@ const AppShell = ({ children }) => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
-          // use transparent so the dotted background reads against the current page background
           background: 'transparent',
           backgroundImage: 'var(--app-radial-dots)',
           backgroundSize: '25px 25px',

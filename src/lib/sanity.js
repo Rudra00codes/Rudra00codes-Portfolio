@@ -97,3 +97,11 @@ export const TECH_STACK_QUERY = `*[_type == "techStackCategory"] | order(order a
     "iconExtension": icon.asset->extension
   }
 }`;
+
+export const RESUME_QUERY = `*[_type == "resume"][0] {
+  label,
+  externalUrl,
+  updatedAt,
+  "fileUrl": file.asset->url,
+  "originalFilename": file.asset->originalFilename
+}`;
